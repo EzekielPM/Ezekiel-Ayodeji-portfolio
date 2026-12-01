@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { CV_FILENAME, CV_URL } from "./data";
+import BookModal from "./BookModal";
 
 type Props = { base?: string; current?: "about" | "none" };
 
@@ -106,7 +108,7 @@ export default function RdHeader({ base = "", current }: Props) {
     <header className={`rd-header${scrolled ? " is-scrolled" : ""}`}>
       <div className="rd-header-inner">
         <a className="rd-brand" href={base || "#top"}>
-          <span className="rd-monogram" aria-hidden="true">OE</span>
+          <span className="rd-brand-photo" aria-hidden="true"><Image src="/portfolio/bio-portrait.webp" alt="" width={80} height={80} priority /></span>
           <span className="rd-brand-name">Olusola Ayodeji Ezekiel</span>
         </a>
         <nav className="rd-pills" aria-label="Main" ref={navRef}>
@@ -154,6 +156,7 @@ export default function RdHeader({ base = "", current }: Props) {
         </nav>
       </div>
     </header>
+    <BookModal />
     </>
   );
 }

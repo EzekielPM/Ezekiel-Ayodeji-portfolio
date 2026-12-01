@@ -1228,3 +1228,33 @@ html[data-theme="navy"] .rd-case-n{color:#F59E0B}
 .rd-case-results dd.rd-res-note{font-family:var(--body);font-size:13px;font-weight:400;color:var(--muted);line-height:1.4}
 .rd-skip{position:fixed;left:16px;top:-80px;z-index:1000;padding:12px 18px;border-radius:12px;background:#121722;color:#fff!important;font-weight:700;font-size:15px;text-decoration:none;transition:top .2s}
 .rd-skip:focus,.rd-skip:focus-visible{top:12px;outline:3px solid #FBBF24;outline-offset:2px}
+
+/* ===== Header/footer photo in place of the OE monogram (matches the hero avatar) ===== */
+.rd-brand-photo{display:block;flex:none;width:40px;height:40px;border-radius:999px;overflow:hidden;border:2px solid var(--surface);box-shadow:0 0 0 2px var(--accent);transition:transform .3s var(--ease)}
+.rd .rd-brand-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 18%}
+.rd-brand:hover .rd-brand-photo{transform:rotate(-6deg) scale(1.04)}
+.rd-footer-name{display:flex;align-items:center;gap:10px}
+
+/* ===== Book a call pop-up ===== */
+html.rd-modal-open{overflow:hidden}
+.rd-book-modal{width:min(880px,calc(100% - 32px));max-height:min(92vh,980px);margin:auto;padding:0;border:1px solid var(--line);border-radius:24px;background:var(--bg);color:var(--ink);box-shadow:0 40px 100px -30px rgba(0,0,0,.55);overflow:auto;overscroll-behavior:contain}
+.rd-book-modal::backdrop{background:rgba(18,23,34,.55);backdrop-filter:blur(4px)}
+.rd-book-modal[open]{animation:rdModalIn .35s var(--ease) both}
+.rd-book-modal[open]::backdrop{animation:rdFade .3s ease both}
+@keyframes rdModalIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes rdFade{from{opacity:0}to{opacity:1}}
+.rd-book-modal-inner{padding:26px 28px 28px}
+.rd-book-modal-head{position:sticky;top:-26px;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin:-26px -28px 18px;padding:24px 28px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+.rd-book-modal-head .rd-kicker{margin:0}
+.rd .rd-book-modal-head h2{margin:6px 0 0;font-family:var(--display);font-size:clamp(22px,3vw,30px);line-height:1.15;letter-spacing:-.02em}
+.rd-book-modal-head p:last-child{margin:6px 0 0;font-size:15px;color:var(--muted)}
+.rd-book-modal-x{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:background-color .2s,transform .2s}
+.rd-book-modal-x:hover{transform:rotate(90deg)}
+@media (max-width:620px){
+  .rd-book-modal{width:100%;max-width:100%;max-height:100dvh;height:100dvh;border-radius:0;border:none}
+  .rd-book-modal-inner{padding:20px 16px 24px}
+  .rd-book-modal-head{top:-20px;margin:-20px -16px 16px;padding:18px 16px 14px}
+}
+@media (prefers-reduced-motion: reduce){.rd-book-modal[open],.rd-book-modal[open]::backdrop{animation:none}}
+.rd-book-modal .rd-book-head{display:none}
+.rd-book-modal .rd-book{margin-top:0}

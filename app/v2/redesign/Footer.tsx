@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { CV_URL, CV_FILENAME, CONSTRUCTION_CV_URL, EMAIL, LINKEDIN, YOUTUBE_CHANNEL } from "./data";
 
 export default function RdFooter({ base = "" }: { base?: string }) {
@@ -5,7 +6,7 @@ export default function RdFooter({ base = "" }: { base?: string }) {
     <footer className="rd-footer">
       <div className="rd-wrap rd-footer-grid">
         <div>
-          <p className="rd-footer-name"><span className="rd-monogram" aria-hidden="true">OE</span>Olusola Ayodeji Ezekiel</p>
+          <p className="rd-footer-name"><span className="rd-brand-photo" aria-hidden="true"><Image src="/portfolio/bio-portrait.webp" alt="" width={80} height={80} /></span>Olusola Ayodeji Ezekiel</p>
           <p className="rd-footer-tag">Product Manager · Fintech, iGaming and commerce · Lagos</p>
         </div>
         <nav aria-label="Explore">
