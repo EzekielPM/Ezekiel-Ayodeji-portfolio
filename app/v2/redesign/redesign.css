@@ -1295,3 +1295,7 @@ html.rd-modal-open{overflow:hidden}
   .rd-tool{scroll-snap-align:start}
   .rd-tools-belt{-webkit-mask:none;mask:none}
 }
+.rd-tool-ico{overflow:hidden}
+.rd .rd-tool-ico img{display:block;width:28px;height:28px;object-fit:contain}
+.rd-tool-ico-fill{border:none}
+.rd .rd-tool-ico-fill img{width:100%;height:100%;object-fit:cover}

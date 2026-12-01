@@ -2,11 +2,14 @@ import { tools, type Tool } from "./data";
 import { toolIcons } from "./toolIcons";
 
 function Card({ t }: { t: Tool }) {
-  const icon = toolIcons[t.name];
+  const icon = t.img ? undefined : toolIcons[t.name];
   return (
     <li className="rd-tool">
-      <span className="rd-tool-ico" style={icon ? undefined : { background: t.color, color: "#fff" }} aria-hidden="true">
-        {icon ? (
+      <span className={`rd-tool-ico${t.fill ? " rd-tool-ico-fill" : ""}`} style={icon || t.img ? undefined : { background: t.color, color: "#fff" }} aria-hidden="true">
+        {t.img ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={t.img} alt="" width={t.fill ? 46 : 28} height={t.fill ? 46 : 28} loading="lazy" decoding="async" />
+        ) : icon ? (
           <svg viewBox="0 0 24 24" width="24" height="24"><path d={icon.path} fill={icon.hex} /></svg>
         ) : (
           t.letter

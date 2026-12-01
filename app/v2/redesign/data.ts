@@ -378,20 +378,21 @@ export const roles = [
 ];
 
 // Tools from the CV, in the order they appear on the home page belt.
-export type Tool = { name: string; tag: "Plan" | "Design" | "Team" | "Build" | "AI"; use: string; letter?: string; color?: string };
+// img: official logo file supplied by the owner (public/tools); fill: the logo is itself a full app tile.
+export type Tool = { name: string; tag: "Plan" | "Design" | "Team" | "Build" | "AI"; use: string; img?: string; fill?: boolean; letter?: string; color?: string };
 export const tools: Tool[] = [
-  { name: "Jira", tag: "Plan", use: "Backlogs, sprint boards and the Canvoy delivery plan" },
-  { name: "Confluence", tag: "Plan", use: "PRDs, specs and team docs" },
+  { name: "Jira", tag: "Plan", use: "Backlogs, sprint boards and the Canvoy delivery plan", img: "/tools/jira.png" },
+  { name: "Confluence", tag: "Plan", use: "PRDs, specs and team docs", img: "/tools/confluence.png" },
   { name: "Notion", tag: "Plan", use: "Notes, roadmaps and research" },
   { name: "Trello", tag: "Plan", use: "Light boards for small projects" },
   { name: "Miro", tag: "Design", use: "Journey maps and workshops" },
-  { name: "Figma", tag: "Design", use: "Reviewing designs and prototypes" },
-  { name: "Canva", tag: "Design", use: "Visuals, slides and social posts", letter: "C", color: "#0E7490" },
-  { name: "Slack", tag: "Team", use: "Day-to-day team talk", letter: "S", color: "#9D174D" },
+  { name: "Figma", tag: "Design", use: "Reviewing designs and prototypes", img: "/tools/figma.png" },
+  { name: "Canva", tag: "Design", use: "Visuals, slides and social posts", img: "/tools/canva.png", fill: true },
+  { name: "Slack", tag: "Team", use: "Day-to-day team talk", img: "/tools/slack.png" },
   { name: "GitHub", tag: "Build", use: "Following code changes and releases" },
   { name: "Vercel", tag: "Build", use: "Shipping web builds like this site" },
-  { name: "Paystack", tag: "Build", use: "Payment flows in test mode on TradeFlow", letter: "P", color: "#0F766E" },
-  { name: "ChatGPT", tag: "AI", use: "Research, drafting and quick prototypes", letter: "AI", color: "#166534" },
+  { name: "Paystack", tag: "Build", use: "Payment flows in test mode on TradeFlow", img: "/tools/paystack.png" },
+  { name: "ChatGPT", tag: "AI", use: "Research, drafting and quick prototypes", img: "/tools/chatgpt.png" },
   { name: "Claude", tag: "AI", use: "Research, writing and building prototypes" },
 ];
 
