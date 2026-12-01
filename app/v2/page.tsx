@@ -7,6 +7,7 @@ import RdStageTabs from "./redesign/StageTabs";
 import RdHeroStars from "./redesign/HeroStars";
 import RdInsightDeck from "./redesign/InsightDeck";
 import RdDocLibrary from "./redesign/DocLibrary";
+import RdToolsBelt from "./redesign/ToolsBelt";
 import RdValueRibbons from "./redesign/ValueRibbons";
 import RdFeaturedWork from "./redesign/FeaturedWork";
 import RdYouTube from "./redesign/YouTubeLite";
@@ -105,6 +106,8 @@ export default function PortfolioHome() {
         <section id="documents" className="rd-section" aria-labelledby="docs-h">
           <RdDocLibrary />
         </section>
+
+        <RdToolsBelt />
 
         <section className="rd-map rd-grid-bg" aria-labelledby="map-h">
           <div className="rd-wrap">

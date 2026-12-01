@@ -377,6 +377,24 @@ export const roles = [
   { slug: "betbonanza", company: "BetBonanza", title: "Associate PM", dates: "Jan 2021 – Mar 2022", sector: "Sports betting and gaming", outcome: "12 Days of December: sign-ups +25%, daily active users +35%, 52% 30-day retention.", href: "/case-studies/betbonanza" },
 ];
 
+// Tools from the CV, in the order they appear on the home page belt.
+export type Tool = { name: string; tag: "Plan" | "Design" | "Team" | "Build" | "AI"; use: string; letter?: string; color?: string };
+export const tools: Tool[] = [
+  { name: "Jira", tag: "Plan", use: "Backlogs, sprint boards and the Canvoy delivery plan" },
+  { name: "Confluence", tag: "Plan", use: "PRDs, specs and team docs" },
+  { name: "Notion", tag: "Plan", use: "Notes, roadmaps and research" },
+  { name: "Trello", tag: "Plan", use: "Light boards for small projects" },
+  { name: "Miro", tag: "Design", use: "Journey maps and workshops" },
+  { name: "Figma", tag: "Design", use: "Reviewing designs and prototypes" },
+  { name: "Canva", tag: "Design", use: "Visuals, slides and social posts", letter: "C", color: "#0E7490" },
+  { name: "Slack", tag: "Team", use: "Day-to-day team talk", letter: "S", color: "#9D174D" },
+  { name: "GitHub", tag: "Build", use: "Following code changes and releases" },
+  { name: "Vercel", tag: "Build", use: "Shipping web builds like this site" },
+  { name: "Paystack", tag: "Build", use: "Payment flows in test mode on TradeFlow", letter: "P", color: "#0F766E" },
+  { name: "ChatGPT", tag: "AI", use: "Research, drafting and quick prototypes", letter: "AI", color: "#166534" },
+  { name: "Claude", tag: "AI", use: "Research, writing and building prototypes" },
+];
+
 export const homeResults = [
   { figure: "500+", label: "active vendors", where: "Siiqo", href: "/case-studies/siiqo" },
   { figure: "+35%", label: "sign-ups above forecast, first 3 months", where: "Siiqo", href: "/case-studies/siiqo" },
