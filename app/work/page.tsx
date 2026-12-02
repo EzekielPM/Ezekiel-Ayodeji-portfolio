@@ -12,7 +12,7 @@ import RdRoleTimeline from "../v2/redesign/RoleTimeline";
 
 export const metadata: Metadata = pageMeta({
   title: "All projects | Olusola Ayodeji Ezekiel, Product Manager",
-  description: "Every role and independent build: Siiqo, Football Fan Arena, Wayagram, TradeFlow, Canvoy, BetBonanza, Kuda 3.0 and DM to Confirmed Order.",
+  description: "Product roles and independent builds including QueueLite, Siiqo, Football Fan Arena, Wayagram, TradeFlow, Canvoy and BetBonanza.",
   path: "/work",
   image: "/og/work.jpg",
   alt: "All projects by Olusola Ayodeji Ezekiel",
@@ -38,7 +38,7 @@ export default function WorkPage() {
           <p className="rd-work-label rd-work-label-gap" data-reveal>Products · {slides.length}</p>
           <RdCarousel slides={slides} />
 
-          <p className="rd-work-label rd-work-label-gap" data-reveal>Independent studies · {studies.length}</p>
+          <p className="rd-work-label rd-work-label-gap" data-reveal>Independent builds &amp; studies · {studies.length}</p>
           <div className="rd-studies">
             {studies.map((p, i) => {
               const ext = p.href.startsWith("http");
@@ -46,7 +46,7 @@ export default function WorkPage() {
                 <div key={p.slug} data-reveal style={{ transitionDelay: `${i * 100}ms` }}>
                   <a className="rd-study" href={p.href} {...(ext ? { target: "_blank", rel: "noreferrer" } : {})}>
                     <span className="rd-study-img">
-                      {p.image && <Image src={p.image} alt="" fill sizes="(max-width: 720px) 100vw, 240px" />}
+                      {p.image ? <Image src={p.image} alt="" fill sizes="(max-width: 720px) 100vw, 240px" /> : p.mono ? <span style={{ display: "grid", placeItems: "center", width: "100%", height: "100%", background: p.mono.bg, color: p.mono.ink, font: "700 52px/1 \"Space Grotesk\", sans-serif", letterSpacing: "-.08em" }}>{p.mono.text}</span> : null}
                     </span>
                     <span className="rd-study-body">
                       <small>{p.status} · {p.role}</small>
