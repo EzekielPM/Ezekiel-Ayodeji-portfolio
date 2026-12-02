@@ -11,6 +11,7 @@ export const metadata: Metadata = pageMeta({
   title: "QueueLite case study | Olusola Ayodeji Ezekiel",
   description: "A restaurant queue-management product case study covering MVP strategy, customer and staff workflows, queue logic, privacy and AI-assisted development.",
   path: "/case-studies/queuelite",
+  image: "/og/work.jpg",
   alt: "QueueLite product case study",
   article: true,
 });
