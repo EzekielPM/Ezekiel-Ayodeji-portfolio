@@ -35,6 +35,18 @@ export type Project = {
 // Newest first.
 export const projects: Project[] = [
   {
+    slug: "queuelite",
+    name: "QueueLite",
+    line: "A restaurant queue-management product connecting customer ticket tracking, staff operations and a public queue display.",
+    status: "Functional demo · backend review",
+    tone: "demo",
+    evidence: "Customer, staff and public-display workflows",
+    role: "Product Manager · Independent build",
+    mono: { text: "QL", bg: "#183D32", ink: "#FFFFFF" },
+    href: "/case-studies/queuelite",
+    categories: ["independent"],
+  },
+  {
     slug: "ffa",
     name: "Football Fan Arena",
     line: "A football fan community: club fanbases, free matchday predictions, banter groups and fan rankings.",
