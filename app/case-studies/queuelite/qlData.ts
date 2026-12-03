@@ -6,8 +6,8 @@ export const steps = [
   { n: "1", title: "Queue rules", text: "Defined every status and what can move to what.", when: "Step 1" },
   { n: "2", title: "Demo mode", text: "Built the whole flow in the browser, no server.", when: "Step 2" },
   { n: "3", title: "Live mode", text: "Moved it to a real database with locked-down access.", when: "Step 3" },
-  { n: "4", title: "Testing", text: "Unit, database and end-to-end tests, run locally.", when: "Step 4" },
-  { n: "5", title: "Hosted launch", text: "Security checks passed on the hosted database.", when: "2 Dec 2026" },
+  { n: "4", title: "Local testing", text: "Automated tests: unit 124/124 and database 401/401 passed.", when: "Step 4" },
+  { n: "5", title: "Hosted verification", text: "Public-access checks 20/20 passed. Staff E2E pending.", when: "2 Dec 2026" },
   { n: "6", title: "Case study", text: "Public demo with a fictional Lagos restaurant.", when: "Dec 2026" },
 ];
 

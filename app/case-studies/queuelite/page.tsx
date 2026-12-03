@@ -85,7 +85,7 @@ export default function QueueLiteCaseStudy() {
         {/* How I built it */}
         <section className="qc-blk" id="how-built" data-reveal aria-labelledby="qc-how">
           <h2 className="qc-t" id="qc-how">How I built it</h2>
-          <p className="qc-sub">From queue rules on paper to a hosted, security-checked app.</p>
+          <p className="qc-sub">From queue rules on paper to a hosted app, tested locally and verified for public access.</p>
           <ol className="qc-steps">
             {steps.map((s) => (
               <li className="qc-st" key={s.n}>
@@ -96,6 +96,7 @@ export default function QueueLiteCaseStudy() {
               </li>
             ))}
           </ol>
+          <p className="qc-note">Local automated testing: 124/124 unit tests and 401/401 database tests passed. Hosted public-access verification: 20/20 checks passed. Full staff-authenticated end-to-end testing against the hosted app has not been completed; it is pending Owner-account access.</p>
         </section>
 
         {/* What it does */}
@@ -223,13 +224,13 @@ export default function QueueLiteCaseStudy() {
           <div className="qc-road">
             <div className="qc-col">
               <h3>Now</h3>
-              <div className="qc-item">Hosted launch with security checks passed<br /><small className="qc-done">Done</small></div>
-              <div className="qc-item">Staff account and full end-to-end test on the hosted app<br /><small className="qc-prog">In progress</small></div>
+              <div className="qc-item">Hosted deployment and public-access verification (20/20)<br /><small className="qc-done">Done</small></div>
+              <div className="qc-item">Full staff-authenticated hosted E2E testing<br /><small className="qc-prog">Blocked · pending Owner-account access</small></div>
             </div>
             <div className="qc-col">
               <h3>Next</h3>
-              <div className="qc-item">Switch on automatic 90-day data clean-up<br /><small className="qc-plan">Planned</small></div>
-              <div className="qc-item">Tidy migration history and confirm backups<br /><small className="qc-plan">Planned</small></div>
+              <div className="qc-item">Automatic 90-day data clean-up<br /><small className="qc-plan">Planned</small></div>
+              <div className="qc-item">Migration-history tidy-up and backup verification<br /><small className="qc-plan">Planned</small></div>
             </div>
             <div className="qc-col">
               <h3>Later</h3>
