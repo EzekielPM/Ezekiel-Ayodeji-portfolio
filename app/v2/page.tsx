@@ -97,7 +97,7 @@ export default function PortfolioHome() {
                 <p>Two products to start with: one I lead at work, one I built on my own. Each has its own page with the problem, the decisions and the results.</p>
               </div>
             </div>
-            <RdFeaturedWork items={[slides.find((x) => x.slug === "siiqo")!, [slides.find((x) => x.slug === "ffa")!, queueliteSlide]]} total={projects.length} others={projects.filter((p) => p.slug !== "siiqo" && p.slug !== "ffa").map((p) => p.name.split(":")[0])} />
+            <RdFeaturedWork items={[slides.find((x) => x.slug === "siiqo")!, [slides.find((x) => x.slug === "ffa")!, queueliteSlide]]} total={projects.length} others={projects.filter((p) => !["siiqo", "ffa", "queuelite"].includes(p.slug)).map((p) => p.name.split(":")[0])} />
           </div>
         </section>
 

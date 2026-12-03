@@ -12,7 +12,7 @@ import RdRoleTimeline from "../v2/redesign/RoleTimeline";
 
 export const metadata: Metadata = pageMeta({
   title: "All projects | Olusola Ayodeji Ezekiel, Product Manager",
-  description: "Every role and independent build: Siiqo, Football Fan Arena, Wayagram, TradeFlow, Canvoy, BetBonanza, Kuda 3.0 and DM to Confirmed Order.",
+  description: "Every role and independent build: QueueLite, Siiqo, Football Fan Arena, Wayagram, TradeFlow, Canvoy, BetBonanza, Kuda 3.0 and DM to Confirmed Order.",
   path: "/work",
   image: "/og/work.jpg",
   alt: "All projects by Olusola Ayodeji Ezekiel",

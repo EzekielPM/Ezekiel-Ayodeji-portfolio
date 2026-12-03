@@ -35,6 +35,18 @@ export type Project = {
 // Newest first.
 export const projects: Project[] = [
   {
+    slug: "queuelite",
+    name: "QueueLite",
+    line: "A lightweight digital queue for restaurants: guests join by QR code and track their place, staff run one dashboard, a TV shows who's called.",
+    status: "Live demo · Pilot planned",
+    tone: "demo",
+    evidence: "Live demo, hosted database, proposed Lagos pilot",
+    role: "Product manager · Independent build",
+    image: "/portfolio/full/queuelite-guest-staff.jpg",
+    href: "/case-studies/queuelite",
+    categories: ["independent"],
+  },
+  {
     slug: "ffa",
     name: "Football Fan Arena",
     line: "A football fan community: club fanbases, free matchday predictions, banter groups and fan rankings.",
@@ -253,7 +265,6 @@ export const slides: Slide[] = [
 ];
 
 // Shares the second featured slot on the home page with Football Fan Arena.
-// The full case study isn't on the site yet, so the card opens the live demo.
 export const queueliteSlide: Slide = {
   slug: "queuelite",
   name: "QueueLite",
@@ -267,7 +278,8 @@ export const queueliteSlide: Slide = {
   chipBg: "#86EFAC",
   chipInk: "#052E14",
   actions: [
-    { label: "Try the live demo", href: "https://queuelite-case-study-preview.vercel.app", external: true, primary: true },
+    { label: "Read the case study", href: "/case-studies/queuelite", primary: true },
+    { label: "Try the live demo", href: "https://queuelite-case-study-preview.vercel.app", external: true },
   ],
 };
 
