@@ -73,7 +73,6 @@ export default function QueueLiteThinking() {
                 <li>Hosts run a full service from one screen.</li>
                 <li>The TV and the guest&apos;s phone always agree.</li>
               </ul>
-              <p className="qc-note">How I&apos;d measure these is in the pilot plan below.</p>
             </section>
           </div>
 
@@ -105,7 +104,7 @@ export default function QueueLiteThinking() {
               <li>Most participating staff say the workflow is easier than their previous method.</li>
               <li>At least 2 restaurants say they&apos;d continue at ₦5,000 per month.</li>
             </ul>
-            <p className="qc-note"><b style={{ color: "var(--ink)" }}>One distinction I&apos;d keep:</b> QueueLite can make waiting more organised without making the kitchen any faster. So I&apos;d measure how the wait feels, how long it actually is, and how smoothly staff work as three separate things, and I wouldn&apos;t claim shorter waits unless the pilot shows them.</p>
+            <p className="qc-note"><b style={{ color: "var(--ink)" }}>One important distinction:</b> QueueLite can make the waiting process clearer and easier to manage, but it can&apos;t make the kitchen prepare food faster. During the pilot, I&apos;d measure three things separately: how customers feel about the wait, how long they actually wait, and how well staff manage the queue. I would only claim that QueueLite reduces waiting time if the pilot results prove it.</p>
           </section>
 
           <section style={{ marginTop: 32 }} aria-labelledby="qc-stories">

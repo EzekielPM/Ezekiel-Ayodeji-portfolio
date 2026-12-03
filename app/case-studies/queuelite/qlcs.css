@@ -180,3 +180,96 @@ html[data-theme="navy"] .rd .qc-plan{background:#1A2A4A;color:#9DB7FF}
   .rd .qc-pilot{padding:18px}
 }
 @media (prefers-reduced-motion: reduce){.rd .qc-dot,.rd .qc-vstage figure{animation:none}}
+
+/* ===== QueueLite identity: its own band, cards and screens (main case study page) ===== */
+.rd .qlcs-band{
+  --ql-band:#FBF8F1; --ql-card:#FFFFFF; --ql-panel:#F3EEE3; --ql-border:rgba(31,58,46,.12);
+  --ql-green:#1F3A2E; --ql-green-2:#2D5240; --ql-gold:#C9A24A; --ql-navy:#16233B;
+  --ql-shadow:0 1px 2px rgba(22,35,59,.05),0 14px 34px -22px rgba(22,35,59,.35);
+  --ql-shadow-lg:0 2px 4px rgba(22,35,59,.05),0 28px 56px -30px rgba(22,35,59,.45);
+  display:block;
+  background:radial-gradient(1100px 420px at 50% 0,rgba(45,82,64,.07),transparent 70%),var(--ql-band);
+  border-top:1px solid var(--ql-border);border-bottom:1px solid var(--ql-border);
+}
+html[data-theme="navy"] .rd .qlcs-band{
+  --ql-band:#0B1729; --ql-card:#11203A; --ql-panel:#0E1B31; --ql-border:rgba(141,184,107,.16);
+  --ql-gold:#D9B45E; --ql-navy:#E8EEF7;
+  --ql-shadow:0 1px 2px rgba(0,0,0,.3),0 14px 34px -22px rgba(0,0,0,.85);
+  --ql-shadow-lg:0 2px 4px rgba(0,0,0,.3),0 28px 56px -30px rgba(0,0,0,.9);
+}
+.rd .qlcs-band .qlcs{color:var(--ql-navy)}
+.rd .qlcs-band .qc-stat,.rd .qlcs-band .qc-letter,.rd .qlcs-band .qc-fc,.rd .qlcs-band .qc-cta,
+.rd .qlcs-band .qc-item,.rd .qlcs-band .qc-faq details,.rd .qlcs-band .qc-howcard{
+  background:var(--ql-card);border-color:var(--ql-border);box-shadow:var(--ql-shadow)
+}
+.rd .qlcs-band .qc-letter{box-shadow:var(--ql-shadow-lg)}
+.rd .qlcs-band .qc-stat{border-top:3px solid var(--ql-green-2)}
+.rd .qlcs-band .qc-fc{transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+@media (hover:hover){.rd .qlcs-band .qc-feat .qc-fc:hover{transform:translateY(-3px);box-shadow:var(--ql-shadow-lg)}}
+.rd .qlcs-band .qc-panel{background:var(--ql-panel);border-color:var(--ql-border)}
+.rd .qlcs-band .qc-col{background:var(--ql-panel)}
+.rd .qlcs-band .qc-tw{box-shadow:var(--ql-shadow);border-color:var(--ql-border)}
+.rd .qlcs-band .qc-price{color:var(--ql-green)}
+html[data-theme="navy"] .rd .qlcs-band .qc-price{color:var(--ink)}
+/* Screens: a framed stage so screenshots read as product, not page */
+.rd .qlcs-band .qc-viewer{background:linear-gradient(160deg,#E9F1EA 0%,var(--ql-panel) 100%);border-color:var(--ql-border);box-shadow:var(--ql-shadow-lg)}
+html[data-theme="navy"] .rd .qlcs-band .qc-viewer{background:linear-gradient(160deg,#10261E 0%,var(--ql-panel) 100%)}
+.rd .qlcs-band .qc-vstage img{background:#fff;padding:6px;border:1px solid var(--ql-border);box-shadow:0 2px 6px rgba(22,35,59,.08),0 30px 60px -28px rgba(22,35,59,.55)}
+.rd .qlcs-band .qc-shot img{box-shadow:0 34px 70px -24px rgba(0,0,0,.6),0 0 0 6px rgba(255,255,255,.08)}
+/* Warm-gold accents, used sparingly */
+.rd .qlcs-band .qc-k{color:var(--ql-gold)}
+.rd .qlcs-band .qc-sign{color:var(--ql-green)!important}
+
+/* ===== Glowing card under "Why I built it" ===== */
+@property --ql-a{syntax:"<angle>";inherits:false;initial-value:0deg}
+.rd .qlcs-band .qc-glow{
+  position:relative;z-index:1;
+  border:2px solid transparent;
+  background:
+    linear-gradient(var(--ql-card),var(--ql-card)) padding-box,
+    conic-gradient(from var(--ql-a),var(--ql-green-2) 0deg,var(--ql-green-2) 215deg,#B8924A 250deg,#E8C46F 290deg,#B8924A 330deg,var(--ql-green-2) 360deg) border-box;
+  box-shadow:0 0 0 4px rgba(45,82,64,.06),0 18px 40px -24px rgba(31,58,46,.45),0 0 34px -10px rgba(201,162,74,.28);
+  animation:ql-orbit 9s linear infinite;
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease);
+}
+@keyframes ql-orbit{to{--ql-a:360deg}}
+@media (hover:hover) and (pointer:fine){
+  .rd .qlcs-band .qc-glow:hover{transform:translateY(-2px);box-shadow:0 0 0 5px rgba(45,82,64,.09),0 24px 48px -24px rgba(31,58,46,.5),0 0 44px -8px rgba(201,162,74,.38)}
+}
+
+/* ===== "How I built it": sequenced scroll reveal ===== */
+.rd .qlcs-band .qc-howcard{margin-top:22px;border:1px solid var(--ql-border);border-radius:22px;padding:26px 26px 20px}
+.rd .qlcs-band .qc-howcard .qc-steps{margin-top:4px}
+.rd .qlcs-band .qc-st i{background:var(--ql-card);box-shadow:0 0 0 5px var(--ql-card)}
+.rd .qlcs-band .qc-steps::before{background:linear-gradient(90deg,var(--ql-green-2),var(--ql-gold));opacity:.55;transform-origin:left center}
+.rd .qlcs-band .qc-hownote{margin-top:18px!important;padding-top:14px;border-top:1px dashed var(--ql-border)}
+/* The section itself stays put; its parts arrive in order. Without JS everything is visible. */
+html.rd-motion-ready .rd .qlcs-band #how-built[data-reveal]{opacity:1;transform:none}
+html.rd-motion-ready .rd .qlcs-band #how-built .qc-t,
+html.rd-motion-ready .rd .qlcs-band #how-built .qc-sub{opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+html.rd-motion-ready .rd .qlcs-band #how-built .qc-sub{transition-delay:.1s}
+html.rd-motion-ready .rd .qlcs-band #how-built .qc-howcard{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease) .2s,transform .8s var(--ease) .2s}
+html.rd-motion-ready .rd .qlcs-band #how-built .qc-steps::before{transform:scaleX(0);transition:transform 1.4s var(--ease) .55s}
+html.rd-motion-ready .rd .qlcs-band #how-built .qc-st i{opacity:0;transform:scale(.6);transition:opacity .5s ease,transform .6s cubic-bezier(.34,1.56,.64,1);transition-delay:calc(.5s + var(--i,0) * .14s)}
+html.rd-motion-ready .rd .qlcs-band #how-built .qc-st b,
+html.rd-motion-ready .rd .qlcs-band #how-built .qc-st p,
+html.rd-motion-ready .rd .qlcs-band #how-built .qc-st small{opacity:0;transform:translateY(10px);transition:opacity .55s ease,transform .6s var(--ease);transition-delay:calc(.62s + var(--i,0) * .14s)}
+html.rd-motion-ready .rd .qlcs-band #how-built .qc-hownote{opacity:0;transition:opacity .7s ease 1.5s}
+html.rd-motion-ready .rd .qlcs-band #how-built.is-in .qc-t,
+html.rd-motion-ready .rd .qlcs-band #how-built.is-in .qc-sub,
+html.rd-motion-ready .rd .qlcs-band #how-built.is-in .qc-howcard,
+html.rd-motion-ready .rd .qlcs-band #how-built.is-in .qc-st i,
+html.rd-motion-ready .rd .qlcs-band #how-built.is-in .qc-st b,
+html.rd-motion-ready .rd .qlcs-band #how-built.is-in .qc-st p,
+html.rd-motion-ready .rd .qlcs-band #how-built.is-in .qc-st small,
+html.rd-motion-ready .rd .qlcs-band #how-built.is-in .qc-hownote{opacity:1;transform:none}
+html.rd-motion-ready .rd .qlcs-band #how-built.is-in .qc-steps::before{transform:scaleX(1)}
+
+@media (max-width:760px){
+  .rd .qlcs-band .qc-howcard{padding:20px 18px 16px;border-radius:18px}
+}
+@media (prefers-reduced-motion: reduce){
+  .rd .qlcs-band .qc-glow{animation:none;--ql-a:200deg}
+  html.rd-motion-ready .rd .qlcs-band #how-built *,
+  html.rd-motion-ready .rd .qlcs-band #how-built .qc-steps::before{opacity:1!important;transform:none!important;transition:none!important}
+}
