@@ -252,6 +252,26 @@ export const slides: Slide[] = [
   },
 ];
 
+// Shares the second featured slot on the home page with Football Fan Arena.
+// The full case study isn't on the site yet, so the card opens the live demo.
+export const queueliteSlide: Slide = {
+  slug: "queuelite",
+  name: "QueueLite",
+  tagline: "Less waiting around. More clarity.",
+  summary: "A lightweight digital queue for restaurants. Guests scan a QR code and track their place on their phone, with no app and no account. Staff run the queue from one dashboard.",
+  chips: ["Live demo · Pilot planned", "Product manager · Builder", "Lagos restaurants · 2-week pilot proposed"],
+  image: "/portfolio/full/queuelite-guest-staff.jpg",
+  imageAlt: "QueueLite guest join screen and staff queue dashboard",
+  bg: "#1F3A2E",
+  ink: "#FFFFFF",
+  chipBg: "#86EFAC",
+  chipInk: "#052E14",
+  actions: [
+    { label: "Try the live demo", href: "https://queuelite-case-study-preview.vercel.app", external: true, primary: true },
+  ],
+};
+
+
 export const steps = [
   {
     n: "01", name: "Discover", tone: "pink",

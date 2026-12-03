@@ -1,13 +1,21 @@
 import Image from "next/image";
 import { homeResults, type Slide } from "./data";
 import RoleTimeline from "./RoleTimeline";
+import FeatRotator from "./FeatRotator";
 
 // Two featured products on the home page; everything else lives on /work.
-export default function FeaturedWork({ items, total, others }: { items: Slide[]; total: number; others: string[] }) {
+export default function FeaturedWork({ items, total, others }: { items: (Slide | Slide[])[]; total: number; others: string[] }) {
   return (
     <>
       <div className="rd-feat">
         {items.map((s, i) => {
+          if (Array.isArray(s)) {
+            return (
+              <div key={s.map((x) => x.slug).join("+")} data-reveal style={{ transitionDelay: `${i * 120}ms` }}>
+                <FeatRotator items={s} />
+              </div>
+            );
+          }
           const main = s.actions.find((a) => a.primary) ?? s.actions[0];
           return (
             <div key={s.slug} data-reveal style={{ transitionDelay: `${i * 120}ms` }}>

@@ -16,7 +16,7 @@ import RdLagosNow from "./redesign/LagosNow";
 import { CopyEmailButton, FloatingContact } from "./PortfolioControls";
 import {
   CONSTRUCTION_CV_URL, CV_URL, EMAIL, LINKEDIN, WHATSAPP, YOUTUBE_CHANNEL, YOUTUBE_INTRO_ID,
-  projects, slides, openRoles,
+  projects, slides, queueliteSlide, openRoles,
 } from "./redesign/data";
 
 // Structured data so search engines know who this site is about.
@@ -97,7 +97,7 @@ export default function PortfolioHome() {
                 <p>Two products to start with: one I lead at work, one I built on my own. Each has its own page with the problem, the decisions and the results.</p>
               </div>
             </div>
-            <RdFeaturedWork items={["siiqo", "ffa"].map((k) => slides.find((x) => x.slug === k)!)} total={projects.length} others={projects.filter((p) => p.slug !== "siiqo" && p.slug !== "ffa").map((p) => p.name.split(":")[0])} />
+            <RdFeaturedWork items={[slides.find((x) => x.slug === "siiqo")!, [slides.find((x) => x.slug === "ffa")!, queueliteSlide]]} total={projects.length} others={projects.filter((p) => p.slug !== "siiqo" && p.slug !== "ffa").map((p) => p.name.split(":")[0])} />
           </div>
         </section>
 

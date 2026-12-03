@@ -1299,3 +1299,33 @@ html.rd-modal-open{overflow:hidden}
 .rd .rd-tool-ico img{display:block;width:28px;height:28px;object-fit:contain}
 .rd-tool-ico-fill{border:none}
 .rd .rd-tool-ico-fill img{width:100%;height:100%;object-fit:cover}
+
+/* Featured slot that takes turns: Football Fan Arena <-> QueueLite */
+.rd-rot{display:flex;flex-direction:column;gap:12px;width:100%}
+.rd-rot-stack{display:grid;flex:1}
+.rd-rot-card{grid-area:1/1;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .6s ease,transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s,visibility 0s .6s}
+.rd-rot-card.is-on{opacity:1;visibility:visible;pointer-events:auto;z-index:1;transition:opacity .45s ease,transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s,visibility 0s 0s}
+.rd-rot-card .rd-feat-img{clip-path:inset(0 0 0 100%);transition:clip-path 0s .6s}
+.rd-rot-card .rd-feat-img img{transform:scale(1.08);transition:transform 0s .6s}
+.rd-rot-card.is-on .rd-feat-img{clip-path:inset(0 0 0 0);transition:clip-path .9s var(--ease) .05s}
+.rd-rot-card.is-on .rd-feat-img img{transform:scale(1);transition:transform 1.3s var(--ease)}
+.rd-rot-card.is-on:hover .rd-feat-img img{transform:scale(1.04)}
+.rd-rot-card .rd-feat-body>*{opacity:0;transform:translateY(10px);transition:opacity .3s ease,transform 0s .6s}
+.rd-rot-card.is-on .rd-feat-body>*{opacity:1;transform:none;transition:opacity .4s ease,transform .55s var(--ease)}
+.rd-rot-card.is-on .rd-feat-body>*:nth-child(1){transition-delay:.25s}
+.rd-rot-card.is-on .rd-feat-body>*:nth-child(2){transition-delay:.32s}
+.rd-rot-card.is-on .rd-feat-body>*:nth-child(3){transition-delay:.39s}
+.rd-rot-card.is-on .rd-feat-body>*:nth-child(4){transition-delay:.46s}
+.rd-rot-card.is-on .rd-feat-body>*:nth-child(5){transition-delay:.53s}
+.rd-rot-tabs{display:flex;gap:8px}
+.rd-rot-tabs button{position:relative;flex:1;overflow:hidden;font:inherit;font-size:13px;font-weight:700;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;text-align:left;transition:color .3s,border-color .3s}
+.rd-rot-tabs button.is-on{color:var(--ink,inherit);border-color:var(--brand)}
+.rd-rot-tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.rd-rot-bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--brand);transform:scaleX(0);transform-origin:left}
+.rd-rot-tabs button.is-on .rd-rot-bar{transform:scaleX(1)}
+.rd-rot.is-running .rd-rot-tabs button.is-on .rd-rot-bar{animation:rd-rot-fill var(--rot-ms) linear both}
+@keyframes rd-rot-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion: reduce){
+  .rd-rot-card .rd-feat-img,.rd-rot-card .rd-feat-img img,.rd-rot-card .rd-feat-body>*{transition:opacity .2s ease!important;clip-path:none;transform:none}
+  .rd-rot-card:not(.is-on) .rd-feat-img{opacity:0}
+}
