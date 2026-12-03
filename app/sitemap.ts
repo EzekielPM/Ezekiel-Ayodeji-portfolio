@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/rough-space", priority: 0.5 },
     { path: "/case-studies/siiqo", priority: 0.8 },
     { path: "/case-studies/queuelite", priority: 0.8 },
+    { path: "/case-studies/queuelite/product-thinking", priority: 0.5 },
     { path: "/case-studies/canvoy", priority: 0.7 },
     { path: "/case-studies/wayagram", priority: 0.7 },
     { path: "/v2/tradeflow", priority: 0.8 },
