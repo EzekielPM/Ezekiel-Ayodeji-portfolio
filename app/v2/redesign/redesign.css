@@ -1330,3 +1330,17 @@ html.rd-modal-open{overflow:hidden}
   .rd-rot-card:not(.is-on) .rd-feat-img{opacity:0}
 }
 
+
+/* ===== Mobile QA fixes (Dec 2026) ===== */
+/* "Open to" roles: size the rolling slot to its longest role so no role is cut off */
+.rd .rd-open-roll{min-width:max-content}
+@media (max-width:400px){
+  /* Status chips inside case-study facts wrap onto two lines on small phones; keep them as tidy tags */
+  .rd .rd-case-facts .rd-chip{border-radius:8px;line-height:1.35}
+}
+@media (max-width:360px){
+  .rd .rd-open-pill{font-size:12px;gap:6px;padding:7px 10px 7px 9px}
+  .rd .rd-case h1{font-size:30px}
+  /* Two CTA buttons side by side squeeze their labels onto two lines; stack them instead */
+  .rd .rd-cta-actions{grid-template-columns:1fr}
+}
