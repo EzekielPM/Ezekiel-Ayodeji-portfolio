@@ -1,0 +1,149 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import "./MusicPlayer.css";
+
+const SAMPLE_TRACK = {
+  title: "Sample Track",
+  artist: "Demo Artist",
+  genre: "Instrumental",
+  audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+};
+
+function timeLabel(value: number) {
+  if (!Number.isFinite(value) || value < 0) return "0:00";
+  const minutes = Math.floor(value / 60);
+  const seconds = Math.floor(value % 60).toString().padStart(2, "0");
+  return `${minutes}:${seconds}`;
+}
+
+function Icon({ name }: { name: "play" | "pause" | "prev" | "next" | "repeat" | "volume" }) {
+  const paths = {
+    play: <path d="M8 5.5v13L19 12z" />,
+    pause: <><path d="M7 5h4v14H7z" /><path d="M15 5h4v14h-4z" /></>,
+    prev: <><path d="M6 5h2v14H6z" /><path d="m19 5-10 7 10 7z" /></>,
+    next: <><path d="M16 5h2v14h-2z" /><path d="m5 5 10 7-10 7z" /></>,
+    repeat: <><path d="m17 2 4 4-4 4" /><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4" /><path d="M21 13v2a3 3 0 0 1-3 3H3" /></>,
+    volume: <><path d="M4 10v4h4l5 4V6l-5 4z" /><path d="M17 9a5 5 0 0 1 0 6M19 5a10 10 0 0 1 0 14" /></>,
+  };
+  return <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{paths[name]}</svg>;
+}
+
+export default function MusicPlayer() {
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [duration, setDuration] = useState(0);
+  const [current, setCurrent] = useState(0);
+  const [volume, setVolume] = useState(0.75);
+  const [repeat, setRepeat] = useState(false);
+
+  useEffect(() => {
+    if (audioRef.current) audioRef.current.volume = volume;
+  }, [volume]);
+
+  async function togglePlayback() {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (audio.paused) {
+      try {
+        await audio.play();
+        setPlaying(true);
+      } catch {
+        setPlaying(false);
+      }
+    } else {
+      audio.pause();
+      setPlaying(false);
+    }
+  }
+
+  function seek(value: number) {
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.currentTime = value;
+    setCurrent(value);
+  }
+
+  return (
+    <section id="music" className="rd-section rd-music-section" aria-labelledby="music-heading">
+      <div className="rd-wrap">
+        <div className="rd-section-head rd-music-heading" data-reveal>
+          <div>
+            <span className="rd-music-kicker">A little something outside product</span>
+            <h2 id="music-heading" className="rd-display">Music</h2>
+            <p>A few sounds from my world.</p>
+          </div>
+        </div>
+
+        <div className="rd-music-player" data-reveal>
+          <div className="rd-music-hero">
+            <div className="rd-music-cover" aria-label="Era Music sample artwork" role="img">
+              <span className="rd-cover-overline">AUDIO NOTES</span>
+              <strong>Era</strong>
+              <span className="rd-cover-sub">M U S I C</span>
+              <span className="rd-cover-disc" aria-hidden="true" />
+            </div>
+            <div className="rd-music-intro">
+              <span className="rd-music-label">Music collection</span>
+              <h3>My Songs</h3>
+              <p>Music, ideas and little moments worth keeping.</p>
+              <button className="rd-music-main-play" type="button" onClick={togglePlayback} aria-label={playing ? "Pause sample track" : "Play sample track"}>
+                <Icon name={playing ? "pause" : "play"} />
+              </button>
+            </div>
+            <div className="rd-music-wave" aria-hidden="true">{Array.from({ length: 38 }, (_, i) => <i key={i} style={{ height: `${18 + ((i * 17 + 11) % 65)}%` }} />)}</div>
+          </div>
+
+          <div className="rd-track-table" role="table" aria-label="Music tracks">
+            <div className="rd-track-row rd-track-head" role="row">
+              <span role="columnheader">#</span><span role="columnheader">Title</span><span role="columnheader">Artist</span><span role="columnheader">Genre</span><span role="columnheader">Time</span>
+            </div>
+            <button className={`rd-track-row rd-track-item${playing ? " is-playing" : ""}`} type="button" onClick={togglePlayback} aria-label={`${playing ? "Pause" : "Play"} ${SAMPLE_TRACK.title}`}>
+              <span className="rd-track-number">01</span>
+              <span className="rd-track-title">
+                <span className="rd-track-thumb" aria-hidden="true"><b>Era</b></span>
+                <span><strong>{SAMPLE_TRACK.title}</strong><small>Temporary demo track <em>DEMO</em></small></span>
+              </span>
+              <span className="rd-track-meta">{SAMPLE_TRACK.artist}</span>
+              <span className="rd-track-meta">{SAMPLE_TRACK.genre}</span>
+              <span className="rd-track-duration">{timeLabel(duration)}</span>
+            </button>
+          </div>
+
+          <div className="rd-music-console">
+            <div className="rd-console-track">
+              <span className="rd-console-thumb" aria-hidden="true">Era</span>
+              <span><strong>{SAMPLE_TRACK.title}</strong><small>{SAMPLE_TRACK.artist} · Demo</small></span>
+            </div>
+            <div className="rd-console-progress">
+              <span>{timeLabel(current)} / {timeLabel(duration)}</span>
+              <input aria-label="Track progress" type="range" min="0" max={duration || 1} step="0.1" value={Math.min(current, duration || 1)} onChange={(event) => seek(Number(event.target.value))} style={{ "--music-progress": `${duration ? (current / duration) * 100 : 0}%` } as React.CSSProperties} />
+            </div>
+            <div className="rd-console-controls">
+              <button type="button" disabled aria-label="Previous track"><Icon name="prev" /></button>
+              <button className="rd-console-play" type="button" onClick={togglePlayback} aria-label={playing ? "Pause" : "Play"}><Icon name={playing ? "pause" : "play"} /></button>
+              <button type="button" disabled aria-label="Next track"><Icon name="next" /></button>
+              <button className={repeat ? "active" : ""} type="button" onClick={() => setRepeat((value) => !value)} aria-label={repeat ? "Turn repeat off" : "Repeat track"}><Icon name="repeat" /></button>
+            </div>
+            <div className="rd-console-volume">
+              <Icon name="volume" />
+              <input aria-label="Volume" type="range" min="0" max="1" step="0.01" value={volume} onChange={(event) => setVolume(Number(event.target.value))} style={{ "--music-progress": `${volume * 100}%` } as React.CSSProperties} />
+            </div>
+          </div>
+          <audio
+            ref={audioRef}
+            src={SAMPLE_TRACK.audio}
+            preload="metadata"
+            loop={repeat}
+            onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)}
+            onTimeUpdate={(event) => setCurrent(event.currentTarget.currentTime)}
+            onEnded={() => setPlaying(false)}
+            onPause={() => setPlaying(false)}
+            onPlay={() => setPlaying(true)}
+          />
+          <p className="rd-music-demo-note">Demo track for testing only. It can be removed and replaced with your own music.</p>
+        </div>
+      </div>
+    </section>
+  );
+}
