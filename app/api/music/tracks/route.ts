@@ -1,4 +1,4 @@
-import { createHmac } from "node:crypto";
+import { createHash, createHmac } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { DeleteObjectCommand, GetObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
 
@@ -38,7 +38,7 @@ function presignedPutUrl(key: string) {
   const params = new URLSearchParams({ "X-Amz-Algorithm": "AWS4-HMAC-SHA256", "X-Amz-Credential": accessKeyId + "/" + scope, "X-Amz-Date": amzDate, "X-Amz-Expires": "600", "X-Amz-SignedHeaders": "host" });
   const canonicalQuery = Array.from(params.entries()).sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => encodeURIComponent(k) + "=" + encodeURIComponent(v)).join("&");
   const canonicalRequest = ["PUT", path, canonicalQuery, "host:" + host + "\n", "host", "UNSIGNED-PAYLOAD"].join("\n");
-  const stringToSign = ["AWS4-HMAC-SHA256", amzDate, scope, createHmac("sha256", hmac(hmac(hmac("AWS4" + secretAccessKey, dateStamp), "auto"), "s3")).update(canonicalRequest, "utf8").digest("hex")].join("\n");
+  const stringToSign = ["AWS4-HMAC-SHA256", amzDate, scope, createHash("sha256").update(canonicalRequest, "utf8").digest("hex")].join("\n");
   const signingKey = hmac(hmac(hmac(hmac("AWS4" + secretAccessKey, dateStamp), "auto"), "s3"), "aws4_request");
   const signature = createHmac("sha256", signingKey).update(stringToSign, "utf8").digest("hex");
   return "https://" + host + path + "?" + canonicalQuery + "&X-Amz-Signature=" + signature;
