@@ -159,7 +159,7 @@
 .rd-music-player.is-playing .rd-music-wave i{animation:rd-wave-bounce .82s ease-in-out infinite alternate}
 .rd-music-player.is-playing .rd-music-wave i:nth-child(3n){animation-delay:-.3s}
 .rd-music-player.is-playing .rd-music-wave i:nth-child(4n){animation-delay:-.55s}
-.rd-music-player.is-playing .rd-console-play{box-shadow:0 0 0 5px rgba(239,165,46,.13),0 0 22px rgba(239,165,46,.32)!important}
+.rd-music-console.is-playing .rd-console-play{box-shadow:0 0 0 5px rgba(239,165,46,.13),0 0 22px rgba(239,165,46,.32)!important}
 @keyframes rd-wave-bounce{from{transform:scaleY(.38);opacity:.55}to{transform:scaleY(1);opacity:1}}
 @keyframes rd-cover-breathe{0%,100%{box-shadow:0 12px 30px rgba(0,0,0,.25)}50%{box-shadow:0 16px 38px rgba(239,165,46,.2)}}
 @media(max-width:700px){
@@ -179,3 +179,10 @@
   .rd-music-player.is-playing .rd-music-cover-image,
   .rd-music-player.is-playing .rd-music-wave i{animation:none!important}
 }
+
+/* The mini-player is portalled to body so no section overflow can clip it. */
+.rd-music-console{color:#f6f4ed}
+.rd-music-console input[type=range]{width:100%;height:4px;margin:0;accent-color:#efa52e;border-radius:99px;background:linear-gradient(90deg,#efa52e var(--music-progress,0%),#ffffff27 var(--music-progress,0%));cursor:pointer;appearance:none}
+.rd-music-console input[type=range]::-webkit-slider-thumb{width:12px;height:12px;border:0;border-radius:50%;background:#efa52e;box-shadow:0 0 0 3px #efa52e24;appearance:none}
+.rd-music-console input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:#efa52e}
+.rd-music-console.is-playing .rd-console-play{box-shadow:0 0 0 5px rgba(239,165,46,.13),0 0 22px rgba(239,165,46,.32)!important}
