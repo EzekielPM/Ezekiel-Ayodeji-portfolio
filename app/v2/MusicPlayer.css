@@ -198,3 +198,12 @@
   color:#f2d39b;background:rgba(12,35,26,.96);font-size:11px;white-space:nowrap;
   box-shadow:0 5px 20px rgba(0,0,0,.2)}
 @media(max-width:700px){.rd-share-status{bottom:78px;font-size:10px}}
+
+
+/* Share action beside the main Music player button. */
+.rd-music-main-actions{display:flex;align-items:center;gap:12px}
+.rd-music-main-share{display:grid;width:40px;height:40px;place-items:center;border:1px solid rgba(232,201,143,.5);border-radius:50%;color:#e8c98f;background:rgba(232,201,143,.08);cursor:pointer;transition:color .2s,border-color .2s,background .2s,transform .2s}
+.rd-music-main-share:hover{transform:translateY(-2px);border-color:#efa52e;color:#efa52e;background:rgba(239,165,46,.1)}
+.rd-music-main-share svg{width:18px;height:18px}
+.rd-music-main-share:disabled{opacity:.35;cursor:not-allowed;transform:none}
+@media(max-width:600px){.rd-music-main-share{width:36px;height:36px}.rd-music-main-share svg{width:16px;height:16px}}
