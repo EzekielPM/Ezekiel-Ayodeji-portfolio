@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import "./MusicPlayer.css";
 
 type Track = { id: string; title: string; artist: string; genre: string; audioUrl: string; artworkUrl?: string | null };
@@ -29,8 +30,11 @@ export default function MusicPlayer() {
   const [current, setCurrent] = useState(0);
   const [volume, setVolume] = useState(0.75);
   const [repeat, setRepeat] = useState(false);
+  const [portalReady, setPortalReady] = useState(false);
 
   const track = tracks[trackIndex];
+
+  useEffect(() => { setPortalReady(true); }, []);
 
   useEffect(() => {
     let active = true;
@@ -104,12 +108,12 @@ export default function MusicPlayer() {
               <span className="rd-track-meta">{item.artist}</span><span className="rd-track-meta">{item.genre || "—"}</span><span className="rd-track-duration">{trackIndex === index ? timeLabel(duration) : "—"}</span>
             </button>) : <p className="rd-music-empty">New music is on the way.</p>}
           </div>
-          <div className="rd-music-console">
+          {portalReady && createPortal(<div className={`rd-music-console${playing ? " is-playing" : ""}`}>
             <div className="rd-console-track"><span className="rd-console-thumb" aria-hidden="true">Era</span><span><strong>{track?.title || "No track selected"}</strong><small>{track ? track.artist : "Check back soon"}</small></span></div>
             <div className="rd-console-progress"><span>{timeLabel(current)} / {timeLabel(duration)}</span><input aria-label="Track progress" type="range" min="0" max={duration || 1} step="0.1" value={Math.min(current, duration || 1)} onChange={(event) => seek(Number(event.target.value))} style={{ "--music-progress": `${duration ? (current / duration) * 100 : 0}%` } as React.CSSProperties} /></div>
             <div className="rd-console-controls"><button type="button" disabled={!tracks.length} onClick={() => changeTrack(-1)} aria-label="Previous track">‹</button><button className="rd-console-play" type="button" disabled={!track} onClick={togglePlayback} aria-label={playing ? "Pause" : "Play"}><Icon name={playing ? "pause" : "play"} /></button><button type="button" disabled={!tracks.length} onClick={() => changeTrack(1)} aria-label="Next track">›</button><button className={repeat ? "active" : ""} type="button" onClick={() => setRepeat((value) => !value)} aria-label={repeat ? "Turn repeat off" : "Repeat track"}><Icon name="repeat" /></button></div>
             <div className="rd-console-volume"><Icon name="volume" /><input aria-label="Volume" type="range" min="0" max="1" step="0.01" value={volume} onChange={(event) => setVolume(Number(event.target.value))} style={{ "--music-progress": `${volume * 100}%` } as React.CSSProperties} /></div>
-          </div>
+          </div>, document.body)}
           {track && <audio ref={audioRef} src={track.audioUrl} preload="metadata" loop={repeat} onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)} onTimeUpdate={(event) => setCurrent(event.currentTarget.currentTime)} onEnded={() => setPlaying(false)} onPause={() => setPlaying(false)} onPlay={() => setPlaying(true)} />}
           <p className="rd-music-demo-note">Music uploaded by Era. Visit Rough Space for more creative work.</p>
         </div>
