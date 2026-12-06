@@ -149,6 +149,8 @@ export default function PortfolioHome() {
         </section>
 
 
+        <div id="music-player-section" />
+
         <section className="rd-section rd-soft rd-section-tight" aria-label="Beyond product">
           <div className="rd-wrap rd-beyond">
             <article className="rd-beyond-card rd-beyond-build" data-reveal>
