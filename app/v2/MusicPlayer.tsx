@@ -149,7 +149,7 @@ export default function MusicPlayer() {
 
   function shareCurrentTrack() {
     if (!track) return;
-    const url = new URL(window.location.href);
+    const url = new URL("/", window.location.origin);
     url.searchParams.set("track", track.id);
     url.hash = "music";
     void shareLink(url.toString());
