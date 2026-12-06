@@ -90,10 +90,10 @@ export default function MusicPlayer() {
     setTrackIndex((index) => (index + direction + tracks.length) % tracks.length);
   }
 
-  async function shareLink(url: string, title: string, message: string) {
+  async function shareLink(url: string) {
     setShareMessage("");
     if (navigator.share) {
-      try { await navigator.share({ title, text: message, url }); return; }
+      try { await navigator.share({ url }); return; }
       catch (error) { if ((error as Error).name === "AbortError") return; }
     }
     try {
@@ -107,7 +107,7 @@ export default function MusicPlayer() {
     const url = new URL(window.location.href);
     url.searchParams.set("track", track.id);
     url.hash = "music";
-    void shareLink(url.toString(), `${track.title} — ${track.artist}`, `Listen to ${track.title} by ${track.artist} on Era Music.`);
+    void shareLink(url.toString());
   }
 
   return (
