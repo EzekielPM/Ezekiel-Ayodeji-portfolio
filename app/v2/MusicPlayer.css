@@ -186,3 +186,22 @@
 .rd-music-console input[type=range]::-webkit-slider-thumb{width:12px;height:12px;border:0;border-radius:50%;background:#efa52e;box-shadow:0 0 0 3px #efa52e24;appearance:none}
 .rd-music-console input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:#efa52e}
 .rd-music-console.is-playing .rd-console-play{box-shadow:0 0 0 5px rgba(239,165,46,.13),0 0 22px rgba(239,165,46,.32)!important}
+
+
+/* Music sharing controls */
+.rd-music-share-collection{
+  display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:9px 13px;
+  border:1px solid rgba(201,155,78,.45);border-radius:999px;color:#f2d39b;
+  background:rgba(12,35,26,.88);font:600 11px/1 inherit;cursor:pointer;
+  transition:background .2s,border-color .2s,transform .2s;
+}
+.rd-music-share-collection:hover{background:#174332;border-color:#d8ad5b;transform:translateY(-1px)}
+.rd-music-share-collection svg{width:14px;height:14px}
+.rd-share-status{margin:8px 0 0!important;color:#c99b4e!important;font-size:11px!important}
+.rd-console-controls button:disabled{opacity:.3}
+.rd-console-controls button[aria-label="Share current track"]{color:#e8c98f}
+.rd-console-controls button[aria-label="Share current track"]:hover{color:#efa52e}
+@media(max-width:700px){
+  .rd-music-share-collection{margin-top:9px;padding:8px 11px;font-size:10px}
+  .rd-share-status{font-size:10px!important}
+}
