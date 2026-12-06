@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { createPortal } from "react-dom";
 import "./MusicPlayer.css";
 
@@ -40,6 +41,7 @@ export default function MusicPlayer() {
   const [fullScreen, setFullScreen] = useState(false);
 
   const track = tracks[trackIndex];
+  const pathname = usePathname();
 
   useEffect(() => { setPortalReady(true); }, []);
 
@@ -163,6 +165,8 @@ export default function MusicPlayer() {
   );
 
   return (
+    <>
+      {pathname === "/" && (
     <section id="music" className="rd-section rd-music-section" aria-labelledby="music-heading">
       <div className="rd-wrap">
         <div className="rd-section-head rd-music-heading" data-reveal>
@@ -198,10 +202,12 @@ export default function MusicPlayer() {
               <span className="rd-track-meta">{item.artist}</span><span className="rd-track-meta">{item.genre || "—"}</span><span className="rd-track-duration">{trackIndex === index ? timeLabel(duration) : "—"}</span>
             </button>) : <p className="rd-music-empty">New music is on the way.</p>}
           </div>
-          {track && <audio ref={audioRef} src={track.audioUrl} preload="metadata" loop={repeat} onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)} onCanPlay={playWhenReady} onTimeUpdate={(event) => setCurrent(event.currentTarget.currentTime)} onEnded={() => setPlaying(false)} onPause={() => setPlaying(false)} onPlay={() => setPlaying(true)} />}
           <p className="rd-music-demo-note">Music uploaded by Era. Visit Rough Space for more creative work.</p>
         </div>
       </div>
+      )}
+
+      {track && <audio ref={audioRef} src={track.audioUrl} preload="metadata" loop={repeat} onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)} onCanPlay={playWhenReady} onTimeUpdate={(event) => setCurrent(event.currentTarget.currentTime)} onEnded={() => setPlaying(false)} onPause={() => setPlaying(false)} onPlay={() => setPlaying(true)} />}
 
       {portalReady && createPortal(
         <>
@@ -273,6 +279,6 @@ export default function MusicPlayer() {
         </>,
         document.body
       )}
-    </section>
+    </>
   );
 }
