@@ -37,13 +37,17 @@ export default function MusicPlayer() {
   const [volume, setVolume] = useState(0.75);
   const [repeat, setRepeat] = useState(false);
   const [portalReady, setPortalReady] = useState(false);
+  const [sectionTarget, setSectionTarget] = useState<HTMLElement | null>(null);
   const [shareMessage, setShareMessage] = useState("");
   const [fullScreen, setFullScreen] = useState(false);
 
   const track = tracks[trackIndex];
   const pathname = usePathname();
 
-  useEffect(() => { setPortalReady(true); }, []);
+  useEffect(() => {
+    setPortalReady(true);
+    setSectionTarget(document.getElementById("music-player-section"));
+  }, [pathname]);
 
   useEffect(() => {
     let active = true;
@@ -166,7 +170,7 @@ export default function MusicPlayer() {
 
   return (
     <>
-      {pathname === "/" && (
+      {portalReady && sectionTarget && createPortal(
     <section id="music" className="rd-section rd-music-section" aria-labelledby="music-heading">
       <div className="rd-wrap">
         <div className="rd-section-head rd-music-heading" data-reveal>
@@ -204,7 +208,8 @@ export default function MusicPlayer() {
           </div>
           <p className="rd-music-demo-note">Music uploaded by Era. Visit Rough Space for more creative work.</p>
         </div>
-      </div>
+      </div>,
+        sectionTarget
       )}
 
       {track && <audio ref={audioRef} src={track.audioUrl} preload="metadata" loop={repeat} onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)} onCanPlay={playWhenReady} onTimeUpdate={(event) => setCurrent(event.currentTarget.currentTime)} onEnded={() => setPlaying(false)} onPause={() => setPlaying(false)} onPlay={() => setPlaying(true)} />}
