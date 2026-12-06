@@ -208,7 +208,8 @@ export default function MusicPlayer() {
           </div>
           <p className="rd-music-demo-note">Music uploaded by Era. Visit Rough Space for more creative work.</p>
         </div>
-      </div>,
+      </div>
+    </section>,
         sectionTarget
       )}
 
