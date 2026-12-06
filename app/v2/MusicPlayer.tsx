@@ -173,7 +173,7 @@ export default function MusicPlayer() {
       {portalReady && sectionTarget && createPortal(
     <section id="music" className="rd-section rd-music-section" aria-labelledby="music-heading">
       <div className="rd-wrap">
-        <div className="rd-section-head rd-music-heading" data-reveal>
+        <div className="rd-section-head rd-music-heading">
           <div>
             <span className="rd-music-kicker">A little something outside product</span>
             <h2 id="music-heading" className="rd-display">Music</h2>
@@ -183,7 +183,7 @@ export default function MusicPlayer() {
             Open ERA player <Icon name="expand" />
           </button>
         </div>
-        <div className="rd-music-player" data-playing={playing ? "true" : "false"} data-reveal>
+        <div className="rd-music-player" data-playing={playing ? "true" : "false"}>
           <div className="rd-music-hero">
             {track?.artworkUrl ? <img className="rd-music-cover-image" src={track.artworkUrl} alt={`Artwork for ${track.title}`} /> : <div className="rd-music-cover" role="img" aria-label="Era Music artwork"><span className="rd-cover-overline">AUDIO NOTES</span><strong>Era</strong><span className="rd-cover-sub">M U S I C</span><span className="rd-cover-disc" aria-hidden="true" /></div>}
             <div className="rd-music-intro">
