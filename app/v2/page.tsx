@@ -12,6 +12,7 @@ import RdValueRibbons from "./redesign/ValueRibbons";
 import RdFeaturedWork from "./redesign/FeaturedWork";
 import RdYouTube from "./redesign/YouTubeLite";
 import RdFooter from "./redesign/Footer";
+import MusicPlayer from "./MusicPlayer";
 import RdLagosNow from "./redesign/LagosNow";
 import { CopyEmailButton, FloatingContact } from "./PortfolioControls";
 import {
@@ -147,6 +148,8 @@ export default function PortfolioHome() {
             </div>
           </div>
         </section>
+
+        <MusicPlayer />
 
         <section className="rd-section rd-soft rd-section-tight" aria-label="Beyond product">
           <div className="rd-wrap rd-beyond">
