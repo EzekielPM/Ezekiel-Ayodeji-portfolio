@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import MusicPlayer from "./v2/MusicPlayer";
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ??
@@ -56,7 +57,7 @@ export default function RootLayout({
         {/* Keeps the home page under the opening screen until it starts, so the site doesn't flash first. */}
         <script dangerouslySetInnerHTML={{ __html: `(function(){try{var d=document.documentElement;if(location.pathname!=="/")return;if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;if(sessionStorage.getItem("rd-intro-seen"))return;var n=false;try{var t=localStorage.getItem("portfolio-theme");n=t?t==="navy":matchMedia("(prefers-color-scheme: dark)").matches}catch(e){}d.classList.add("rd-intro-pending");if(n)d.classList.add("rd-intro-pending-navy");setTimeout(function(){d.classList.remove("rd-intro-pending","rd-intro-pending-navy")},4000)}catch(e){}})();` }} />
       </head>
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">{children}<MusicPlayer /></body>
     </html>
   );
 }
