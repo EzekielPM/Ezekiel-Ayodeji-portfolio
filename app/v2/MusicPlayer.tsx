@@ -120,7 +120,7 @@ export default function MusicPlayer() {
             <p>A few sounds from my world.</p>
           </div>
         </div>
-        <div className={`rd-music-player${playing ? " is-playing" : ""}`} data-reveal>
+        <div className="rd-music-player" data-playing={playing ? "true" : "false"} data-reveal>
           <div className="rd-music-hero">
             {track?.artworkUrl ? <img className="rd-music-cover-image" src={track.artworkUrl} alt={`Artwork for ${track.title}`} /> : <div className="rd-music-cover" role="img" aria-label="Era Music artwork"><span className="rd-cover-overline">AUDIO NOTES</span><strong>Era</strong><span className="rd-cover-sub">M U S I C</span><span className="rd-cover-disc" aria-hidden="true" /></div>}
             <div className="rd-music-intro">
