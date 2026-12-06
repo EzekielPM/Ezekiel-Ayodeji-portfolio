@@ -110,13 +110,6 @@ export default function MusicPlayer() {
     void shareLink(url.toString(), `${track.title} — ${track.artist}`, `Listen to ${track.title} by ${track.artist} on Era Music.`);
   }
 
-  function shareCollection() {
-    const url = new URL(window.location.href);
-    url.searchParams.delete("track");
-    url.hash = "music";
-    void shareLink(url.toString(), "Era Music", "Explore the music collection on my portfolio.");
-  }
-
   return (
     <section id="music" className="rd-section rd-music-section" aria-labelledby="music-heading">
       <div className="rd-wrap">
@@ -125,8 +118,6 @@ export default function MusicPlayer() {
             <span className="rd-music-kicker">A little something outside product</span>
             <h2 id="music-heading" className="rd-display">Music</h2>
             <p>A few sounds from my world.</p>
-            <button className="rd-music-share-collection" type="button" onClick={shareCollection}><Icon name="share" /> Share collection</button>
-            {shareMessage && <p className="rd-share-status" role="status">{shareMessage}</p>}
           </div>
         </div>
         <div className={`rd-music-player${playing ? " is-playing" : ""}`} data-reveal>
@@ -152,6 +143,7 @@ export default function MusicPlayer() {
             <div className="rd-console-track"><span className="rd-console-thumb" aria-hidden="true">Era</span><span><strong>{track?.title || "No track selected"}</strong><small>{track ? track.artist : "Check back soon"}</small></span></div>
             <div className="rd-console-progress"><span>{timeLabel(current)} / {timeLabel(duration)}</span><input aria-label="Track progress" type="range" min="0" max={duration || 1} step="0.1" value={Math.min(current, duration || 1)} onChange={(event) => seek(Number(event.target.value))} style={{ "--music-progress": `${duration ? (current / duration) * 100 : 0}%` } as React.CSSProperties} /></div>
             <div className="rd-console-controls"><button type="button" disabled={!tracks.length} onClick={() => changeTrack(-1)} aria-label="Previous track">‹</button><button className="rd-console-play" type="button" disabled={!track} onClick={togglePlayback} aria-label={playing ? "Pause" : "Play"}><Icon name={playing ? "pause" : "play"} /></button><button type="button" disabled={!tracks.length} onClick={() => changeTrack(1)} aria-label="Next track">›</button><button className={repeat ? "active" : ""} type="button" onClick={() => setRepeat((value) => !value)} aria-label={repeat ? "Turn repeat off" : "Repeat track"}><Icon name="repeat" /></button><button type="button" disabled={!track} onClick={shareCurrentTrack} aria-label="Share current track"><Icon name="share" /></button></div>
+            {shareMessage && <span className="rd-share-status" role="status">{shareMessage}</span>}
             <div className="rd-console-volume"><Icon name="volume" /><input aria-label="Volume" type="range" min="0" max="1" step="0.01" value={volume} onChange={(event) => setVolume(Number(event.target.value))} style={{ "--music-progress": `${volume * 100}%` } as React.CSSProperties} /></div>
           </div>, document.body)}
           {track && <audio ref={audioRef} src={track.audioUrl} preload="metadata" loop={repeat} onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)} onTimeUpdate={(event) => setCurrent(event.currentTarget.currentTime)} onEnded={() => setPlaying(false)} onPause={() => setPlaying(false)} onPlay={() => setPlaying(true)} />}
