@@ -127,7 +127,10 @@ export default function MusicPlayer() {
               <span className="rd-music-label">Music collection</span>
               <h3>My Songs</h3>
               <p>{track ? `${track.title} · ${track.artist}` : "Music, ideas and little moments worth keeping."}</p>
-              <button className="rd-music-main-play" type="button" onClick={togglePlayback} disabled={!track} aria-label={playing ? "Pause track" : "Play track"}><Icon name={playing ? "pause" : "play"} /></button>
+              <div className="rd-music-main-actions">
+                <button className="rd-music-main-play" type="button" onClick={togglePlayback} disabled={!track} aria-label={playing ? "Pause track" : "Play track"}><Icon name={playing ? "pause" : "play"} /></button>
+                <button className="rd-music-main-share" type="button" onClick={shareCurrentTrack} disabled={!track} aria-label="Share current track"><Icon name="share" /></button>
+              </div>
             </div>
             <div className="rd-music-wave" aria-hidden="true">{Array.from({ length: 38 }, (_, i) => <i key={i} style={{ height: `${18 + ((i * 17 + 11) % 65)}%` }} />)}</div>
           </div>
